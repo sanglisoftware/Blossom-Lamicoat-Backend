@@ -50,6 +50,8 @@ namespace Api.Infrastructure.Data
         public DbSet<FabricInward> FabricInward { get; set; }
         public DbSet<ChemicalStockReturn> ChemicalStockReturns { get; set; }
         public DbSet<FabricStockReturn> FabricStockReturns { get; set; }
+        public DbSet<SalesInvoice> SalesInvoices { get; set; }
+        public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
 
 
 
@@ -710,6 +712,21 @@ namespace Api.Infrastructure.Data
                     .WithMany(f => f.MixtureForms)
                     .HasForeignKey(e => e.FormulaMasterId)
                     .HasConstraintName("FK_m_mixtureform_m_formula_master");
+            });
+
+            modelBuilder.Entity<SalesInvoice>(entity =>
+            {
+                entity.ToTable("m_sales_invoice"); entity.HasKey(x => x.Id);
+                entity.Property(x => x.Id).HasColumnName("id").UseIdentityColumn(); entity.Property(x => x.InvoiceNo).HasColumnName("invoice_no");
+                entity.Property(x => x.CustomerId).HasColumnName("customer_id"); entity.Property(x => x.InvoiceDate).HasColumnName("invoice_date"); entity.Property(x => x.TotalAmount).HasColumnName("total_amount").HasPrecision(18, 2);
+                entity.HasOne(x => x.Customer).WithMany().HasForeignKey(x => x.CustomerId);
+            });
+            modelBuilder.Entity<SalesInvoiceItem>(entity =>
+            {
+                entity.ToTable("m_sales_invoice_item"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).HasColumnName("id").UseIdentityColumn();
+                entity.Property(x => x.SalesInvoiceId).HasColumnName("sales_invoice_id"); entity.Property(x => x.InspectionFormId).HasColumnName("inspection_form_id");
+                entity.Property(x => x.Mtr).HasColumnName("mtr").HasPrecision(18, 2); entity.Property(x => x.Rate).HasColumnName("rate").HasPrecision(18, 2); entity.Property(x => x.Amount).HasColumnName("amount").HasPrecision(18, 2);
+                entity.HasOne(x => x.SalesInvoice).WithMany(x => x.Items).HasForeignKey(x => x.SalesInvoiceId); entity.HasOne(x => x.InspectionForm).WithMany().HasForeignKey(x => x.InspectionFormId);
             });
 
             modelBuilder.Entity<InspectionForm>(entity =>

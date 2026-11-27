@@ -172,6 +172,7 @@ using (var scope = app.Services.CreateScope())
     {
         "create_m_mixtureform.sql",
         "create_m_inspectionform.sql",
+        "create_m_sales_invoice.sql",
         "alter_m_inspectionform_drop_inspectorname_rollno.sql",
         "alter_m_inspectionform_roll_process.sql",
         "seed_inspection_grades.sql",
@@ -269,6 +270,7 @@ app.MapChemicalInwardEndpoints();
 app.MapPVCInwardEndpoints();
 app.MapFabricInwardEndpoints();
 app.MapInspectionFormEndpoints();
+app.MapSalesInvoiceEndpoints();
 app.MapStockManagementEndpoints();
 
 
